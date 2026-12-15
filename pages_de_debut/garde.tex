@@ -1,0 +1,72 @@
+% ============================================================
+% frontmatter/titlepage.tex
+% Packages requis dans preamble.tex :
+%   \usepackage{graphicx}
+%   \usepackage{xcolor}
+%   \graphicspath{{figures/}}
+% ============================================================
+
+% --- Métadonnées (à adapter) --------------------------------
+\newcommand{\titre}{Laboratoire éléctricité 2}
+\newcommand{\sousTitre}{manipulation 2}
+\newcommand{\auteur}{Augé Paul-Anselme -- Bogaert Jerôme Servais Timéo}
+\newcommand{\diplome}{Master en Sciences de l'Ingénieur}
+\newcommand{\etablissement}{HE2B}
+\newcommand{\faculte}{DE2I}
+\newcommand{\promoteur}{Prof. Prénom NOM}
+\newcommand{\coPromoteur}{}
+\newcommand{\anneeAcademique}{2026--2027}
+
+% --- Couleur d'accentuation ---------------------------------
+\definecolor{accent}{RGB}{0,51,102}
+
+% --- Mise en page -------------------------------------------
+\begin{titlepage}
+  \centering
+
+  % Logo de l'établissement (figures/logo.pdf)
+  \includegraphics[width=0.35\textwidth]{logo}\par
+  \vspace{0.5cm}
+
+  {\scshape\large \etablissement}\par
+  {\scshape \faculte}\par
+
+  \vspace{2.5cm}
+
+  {\color{accent}\rule{\textwidth}{1.2pt}}\par
+  \vspace{0.6cm}
+  {\Huge\bfseries \titre}\par
+  \vspace{0.4cm}
+  {\Large\itshape \sousTitre}\par
+  \vspace{0.6cm}
+  {\color{accent}\rule{\textwidth}{1.2pt}}\par
+
+  \vspace{2cm}
+
+  {\large Rapport présenté par}\par
+  \vspace{0.3cm}
+  {\LARGE\bfseries \auteur}\par
+  \vspace{0.3cm}
+  {\large en vue de l'obtention du diplôme de}\par
+  {\large\bfseries \diplome}\par
+
+  \vfill
+
+  \begin{minipage}[t]{0.45\textwidth}
+    \raggedright
+    {\small\scshape Promoteur}\par
+    \promoteur
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.45\textwidth}
+    \raggedleft
+    {\small\scshape }\par
+    \coPromoteur
+  \end{minipage}
+
+  \vspace{1.5cm}
+
+  {\large Année académique \anneeAcademique}\par
+\end{titlepage}
+
+\clearpage
