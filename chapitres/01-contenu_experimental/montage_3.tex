@@ -2,6 +2,41 @@
 
 \subsection{circuit}
 
+Le circuit est composée de un générateur et de deux bobines de 100mH et 200mH en parallèle. \\
+Les tensions aux borne du générauer et des deux bobines sont musurées à l'aide d'un voltmètre 
+et le courant est moesuréentre le générateur et la première bobine.
+
+\fig{circuit_3.png}{0.8}{Circuit n°3}{fig:circuit-3}
+
 \subsection{données mesurées}
 
+
+\input{tableaux/donnees_montage_3.tex}
+
 \subsection{première analyse}
+
+On peut remarquer que la valeur de $L_t$ et plus basse que celles de $L_1$ et $L_2$. \\
+En utilisant la formule permettant de trouver l'inductance $L=\frac{V}{I\times f \times 2 \times \pi}$ 
+ainsi que les lois des mailles et des noeuds on obtient la formule suivante \\
+\begin{align*}
+    L_{tot} &= \frac{V}{I \times f \times \pi} \\
+            &= \frac{V}{(I_1+I_2) \times f \times 2 \times \pi} \\
+    \frac{1}{L_{tot}} &=\frac{(I_1+I_2) \times f \times 2 \times \pi}{V} \\
+            &= \frac{I_1 \times f \times 2 \times \pi}{V} + \frac{I_2 \times f \times \pi}{V} \\
+    \frac{1}{L_{tot}} &= \frac{1}{L_1} + \frac{1}{L_2}
+\end{align*}
+
+En appliquant la formule sur les mesures on obtient : 
+
+\begin{align*}
+    \frac{1}{L_{t1}} &= \frac{1}{0,12} + \frac{1}{0,28} \\
+    L_{t1} &= 0,084 \\
+    \\
+    \frac{1}{L_{t1}} &= \frac{1}{0,11} + \frac{1}{0,23} \\
+    L_{t1} &\simeq 0,074 \\
+    \\
+    \frac{1}{L_{t1}} &= \frac{1}{0,11} + \frac{1}{0,23} \\
+    L_{t1} &\simeq 0,075 \\
+\end{align*}
+
+Les valeurs 

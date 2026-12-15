@@ -1,3 +1,31 @@
 \usepackage{graphicx}
 \usepackage{xcolor}
 \graphicspath{{figures/}}
+
+\usepackage[utf8]{inputenc}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{amsmath}
+
+\usepackage{float}
+
+
+
+% Définition des macros
+
+\newcommand{\fig}[4]{%
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=#2\textwidth]{#1}
+    \caption{#3}
+    \label{#4}
+  \end{figure}
+}
+
+
+
+% Définitions des couleurs (valables pour tout le document)
+\definecolor{bleuTexte}{RGB}{0, 80, 180}
+\definecolor{rougeTexte}{RGB}{190, 20, 20}
+\definecolor{vertTexte}{RGB}{20, 130, 50}
