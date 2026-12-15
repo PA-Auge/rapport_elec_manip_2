@@ -4,6 +4,72 @@
 
 \fig{circuit_4.png}{0.8}{Schéma de2 inductances identiques couplées à un meme noyau}{fig:circuit-4}
 
-\subsection{données mesurées}
+Cette dernière manipulation \ref{fig:circuit-4} met en œuvre un solénoïde double composé de deux enroulements strictement identiques (même nombre de spires $N$, même inductance propre $L$) bobinés sur un même noyau magnétique. Leurs bornes homologues d'entrée et de sortie sont repérées respectivement $E_1/S_1$ et $E_2/S_2$. Les deux bobines sont raccordées en série aux bornes du générateur alternatif $50\text{ Hz}$, et la tension $U$ est ajustée de manière à maintenir un courant efficace constant $I = 1{,}00\text{ A}$ dans deux configurations de câblage successives :
+
+\begin{itemize}
+    \item \textbf{Essai A — Couplage soustractif par le montage $E_1 - S_1 - S_2 - E_2$ :} La sortie $S_1$ de la première bobine est reliée à la sortie $S_2$ de la seconde. Le courant entre donc par l'entrée $E_1$ dans le premier enroulement mais par la sortie $S_2$ dans le second : les deux champs magnétiques créés dans le noyau commun sont de sens opposés et tendent à se neutraliser.
+
+    \item \textbf{Essai B — Couplage additif, par le montage $E_1 - S_1 - E_2 - S_2$ :} La sortie $S_1$ est reliée à l'entrée $E_2$. Le courant parcourt les deux enroulements dans le même sens de bobinage : les forces magnétomotrices s'additionnent et le flux magnétique dans le noyau est doublé.
+\end{itemize}
+
+\subsection{données mesurées et calcules détaillés}
+
+Pour le courant imposé $I = 1{,}00\text{ A}$ à la même fréquence $f$, les tensions efficaces relevées valent $U_{\text{opp}} = 7{,}83\text{ V}$ en opposition de flux et $U_{\text{add}} = 136{,}70\text{ V}$ en concordance de flux. On en déduit successivement :
+
+\begin{enumerate}
+    \item \textbf{Inductances équivalentes apparentes} ($L_t = \dfrac{U}{\omega \cdot I}$) :
+    \begin{itemize}
+        \item En opposition : $Z_{t,\text{opp}} = \dfrac{7{,}83}{1{,}00} = 7{,}83\ \Omega \Rightarrow L_{t,\text{opp}} = \dfrac{7{,}83}{314{,}16} = 0{,}0249\text{ H}$ ($24{,}9\text{ mH}$).
+        \item En concordance : $Z_{t,\text{add}} = \dfrac{136{,}70}{1{,}00} = 136{,}70\ \Omega \Rightarrow L_{t,\text{add}} = \dfrac{136{,}70}{314{,}16} = 0{,}4351\text{ H}$ ($435{,}1\text{ mH}$).
+    \end{itemize}
+
+    \item \textbf{Résolution du système pour extraire l'inductance propre $L$ et l'inductance mutuelle $M$ :} Les deux configurations obéissant au système linéaire $\begin{cases} L_{t,\text{add}} = 2L + 2M \\ L_{t,\text{opp}} = 2L - 2M \end{cases}$, la demi-somme et la demi-différence donnent directement :
+    \begin{itemize}
+        \item Inductance propre d'un seul enroulement : $L = \dfrac{L_{t,\text{add}} + L_{t,\text{opp}}}{4} = \dfrac{0{,}4351 + 0{,}0249}{4} = \dfrac{0{,}4600}{4} = 0{,}1150\text{ H}$ ($115{,}0\text{ mH}$).
+        \item Inductance mutuelle entre les deux enroulements : $M = \dfrac{L_{t,\text{add}} - L_{t,\text{opp}}}{4} = \dfrac{0{,}4351 - 0{,}0249}{4} = \dfrac{0{,}4102}{4} = 0{,}1026\text{ H}$ ($102{,}6\text{ mH}$).
+    \end{itemize}
+
+    \item \textbf{Coefficient de couplage magnétique $k_c$ et facteurs $k = L_t / L$ :}
+    \begin{itemize}
+        \item Coefficient de couplage magnétique : $k_c = \dfrac{M}{L} = \dfrac{0{,}1026}{0{,}1150} = 0{,}892$ (soit $89{,}2\ \%$ du flux couplé entre les deux bobines).
+        \item Facteur multiplicatif en opposition : $k_{\text{opp}} = \dfrac{L_{t,\text{opp}}}{L} = \dfrac{0{,}0249}{0{,}1150} = 0{,}22$.
+        \item Facteur multiplicatif en concordance : $k_{\text{add}} = \dfrac{L_{t,\text{add}}}{L} = \dfrac{0{,}4351}{0{,}1150} = 3{,}78$.
+    \end{itemize}
+\end{enumerate}
+
+\vspace{0.5cm}
+
+\begin{center}
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Configuration de câblage} & $\mathbf{U\ [V]}$ & $\mathbf{I\ [A]}$ & $\mathbf{Z_t\ [\Omega]}$ & $\mathbf{L_t\ [H]}$ & $\mathbf{L\ [H]}$ &\\
+\midrule
+Opposition ($E_1 - S_1 - S_2 - E_2$) & $7{,}83$ & $1{,}00$ & $7{,}83$ & $0{,}0249$ & $0{,}1150$ \\
+Concordance ($E_1 - S_1 - E_2 - S_2$) & $136{,}70$ & $1{,}00$ & $136{,}70$ & $0{,}4351$ & $0{,}1150$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Configuration de câblage} & $\mathbf{k\text{ exp. } (L_t/L)}$ & $\mathbf{k\text{ idéal } (M=L)}$ \\
+\midrule
+Opposition ($E_1 - S_1 - S_2 - E_2$) & $0{,}22$ & $0$ \\
+Concordance ($E_1 - S_1 - E_2 - S_2$) & $3{,}78$ & $4$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
 
 \subsection{première analyse}
+
+\textbf{Valeurs théoriques en couplage parfait ($M = L$)}
+
+Si la totalité du flux magnétique produit par un enroulement traversait le second sans aucune fuite dans l'air ($k_c = 1$, soit $M = L$), le rapport $k = L_t / L$ prendrait deux valeurs limites :
+
+\begin{itemize}
+    \item \textbf{En concordance de flux (couplage additif) :} $L_t = L + L + 2M = 4L$, d'où $k = 4$. Mettre en série deux bobines identiques de $N$ spires dans le même sens sur un noyau commun revient à former une bobine unique de $2N$ spires. L'inductance étant proportionnelle au carré du nombre de spires ($L = N^2 / \mathcal{R}$), doubler $N$ quadruple l'inductance totale ($2^2 = 4$, contre un facteur $2$ pour deux bobines découplées).
+
+    \item \textbf{En opposition de flux (couplage soustractif) :} $L_t = L + L - 2M = 0$, d'où $k = 0$. Les deux forces magnétomotrices ($+N \cdot I$ et $-N \cdot I$) s'annulent dans le noyau : le flux résultant est nul et l'ensemble se comporte idéalement comme un conducteur purement résistif.
+\end{itemize}
