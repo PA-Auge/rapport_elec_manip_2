@@ -10,3 +10,4 @@ build/
 *.synctex.gz
 *.fls
 *.fdb_latexmk
+*.bbl-SAVE-ERROR
