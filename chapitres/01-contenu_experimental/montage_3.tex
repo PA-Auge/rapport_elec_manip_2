@@ -13,30 +13,41 @@ et le courant est moesuréentre le générateur et la première bobine.
 
 \input{tableaux/donnees_montage_3.tex}
 
-\subsection{première analyse}
-
-On peut remarquer que la valeur de $L_t$ et plus basse que celles de $L_1$ et $L_2$. \\
-En utilisant la formule permettant de trouver l'inductance $L=\frac{V}{I\times f \times 2 \times \pi}$ 
-ainsi que les lois des mailles et des noeuds on obtient la formule suivante \\
+calcul de la phase :
 \begin{align*}
-    L_{tot} &= \frac{V}{I \times f \times \pi} \\
-            &= \frac{V}{(I_1+I_2) \times f \times 2 \times \pi} \\
-    \frac{1}{L_{tot}} &=\frac{(I_1+I_2) \times f \times 2 \times \pi}{V} \\
-            &= \frac{I_1 \times f \times 2 \times \pi}{V} + \frac{I_2 \times f \times \pi}{V} \\
-    \frac{1}{L_{tot}} &= \frac{1}{L_1} + \frac{1}{L_2}
+    Z &= \frac{U}{I} \\
+      &= \frac{21,01}{0,90} \\
+      &\simeq 23,35\Omega 
 \end{align*}
 
-En appliquant la formule sur les mesures on obtient : 
-
 \begin{align*}
-    \frac{1}{L_{t1}} &= \frac{1}{0,12} + \frac{1}{0,28} \\
-    L_{t1} &= 0,084 \\
-    \\
-    \frac{1}{L_{t1}} &= \frac{1}{0,11} + \frac{1}{0,23} \\
-    L_{t1} &\simeq 0,074 \\
-    \\
-    \frac{1}{L_{t1}} &= \frac{1}{0,11} + \frac{1}{0,23} \\
-    L_{t1} &\simeq 0,075 \\
-\end{align*}
+    \cos(\varphi) &= \frac{R}{Z} \\
+                  &= \frac{2}{23,35} \\
+                  &= 0,08565 \\
+    \varphi &= \arccos(0,08565) \\
+            &= 85,09\text{°}
+\end{align*}    
 
-Les valeurs a
+\fig{diagramme_phaseur_3.png}{0.8}{Diagramme de phaseur du circuit n°3}{fig:diagramme-phaseur-3}
+
+\subsection{analyse}
+
+Pour chaque série de relevés, à la pulsation du réseau $\omega\simeq 314$rad/s, on calcule d'abord le module d'impedance de l'ensemble ($Z_t = \frac{U_t}{I_t}$) et de chaque branche ($Z_1 = \frac{U_t}{I_1}$ et $Z_2 = \frac{U_t}{I_2}$), puis les inductances correspondantes par $L_k = \frac{Z_k}{\omega}$
+Calcul détaillé pour la seconde mesure \ref{tab:mesures-3} : 
+\begin{itemize}
+    \item Circuit équivalent global : \[Z_t = \frac{U_t}{I_t}= \frac{14,01}{0,60} = 23,35\Omega\rightarrow L_t = \frac{23,35}{314,16} = 0,0742H = 74,3mH\]
+    \item Brance 1 (solénoïde $100mH$) : \[Z_1 = \frac{U_t}{I_1} = \frac{14,01}{0,40}=35,03\Omega\rightarrow L_1=\frac{35,03}{314,16}=0,1115H=111,5mH\]
+    \item Brance 2 (solénoïde $200mH$) : \[Z_2 = \frac{U_t}{I_1} = \frac{14,01}{0,19}=73,74\Omega\rightarrow L_2=\frac{73,74}{314,16}=0,2347H=234,7mH\]
+    \item Somme algébrique des ocourants dérivés : $I_1 + I_2 = 0,40 + 0,19 = 0,59A$, soit un écart de seulement $0,01A$ ($1,7\%$) par rapport à $I_t = 0,60A$
+\end{itemize}
+Grace au tableau, une formule peut etre établie : 
+\[\frac{1}{L_t} = \frac{1}{L_1}+\frac{1}{L_2}\]
+
+En reprenant les données dela seconde mesure \ref{tab:mesures-3} :
+\begin{align*}
+    \frac{1}{L_t} &= \frac{1}{L_1} + \frac{1}{L_2} \\
+                  &= \frac{1}{0,111} + \frac{1}{0,235} \\
+            L_t   &= 0,075H
+\end{align*}
+La valeur calculée n'etant pas strictement égale à la valeur mesurée, cette formule ne peut pas etre parfaitement établie par cette experience.
+Cependant, la difference n'est que de 1,35\% ce qui pourrait ete causé par une imprécision du materiel.
